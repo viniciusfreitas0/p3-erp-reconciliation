@@ -1,0 +1,16 @@
+erDiagram
+    DIM_DATE ||--o{ FACT_ERP_ISSUE : posting_date
+    DIM_DATE ||--o{ FACT_FLEET_CONSUMPTION : service_date
+    DIM_ITEM ||--o{ FACT_ERP_ISSUE : item
+    DIM_ITEM ||--o{ FACT_FLEET_CONSUMPTION : item
+    DIM_ITEM ||--o{ FACT_RECONCILIATION : item
+    DIM_SYSTEM ||--o{ FACT_ERP_ISSUE : source_role
+    DIM_SYSTEM ||--o{ FACT_FLEET_CONSUMPTION : source_role
+    DIM_DATE ||--o{ FACT_LINK_EVENT : event_date
+    DIM_ITEM { string SyntheticItemKey PK string CategoryKey }
+    DIM_DATE { date Date PK }
+    DIM_SYSTEM { string SystemRoleKey PK }
+    FACT_ERP_ISSUE { string RecordKey PK int IssueQty }
+    FACT_FLEET_CONSUMPTION { string RecordKey PK int ConsumptionQty }
+    FACT_RECONCILIATION { string PairKey PK string MatchStatus }
+    FACT_LINK_EVENT { string EventKey PK datetime OpenedAt datetime ResolvedAt }
