@@ -1,7 +1,7 @@
-SyntheticItemKey,CategoryKey,ERPQuantity,FleetQuantity,QuantityDelta,MatchStatus,LinkEvents,SLADays,SyntheticUnitValueIndex
-ITEM-001,battery,86,82,4,REVIEW,2,14,2.1
-ITEM-002,oil_filter,142,137,5,REVIEW,3,18,1.4
-ITEM-003,engine_oil,214,206,8,REVIEW,4,12,1.2
-ITEM-004,brake_pads,73,73,0,MATCHED,1,16,2.4
-ITEM-005,tires,58,61,-3,REVIEW,2,22,3.1
-ITEM-006,other,97,91,6,REVIEW,3,20,1.8
+SyntheticSkuKey,CategoryKey,ERPBalance,WMSBalance,BalanceDelta,MatchStatus,AuditEvents,SLADays,SyntheticAveragePriceIndex
+SKU-0417,audio,187,187,0,MATCHED,1,26,1.7
+SKU-0610,power,523,529,-6,REVIEW,3,41,2.3
+SKU-0522,network,576,554,22,REVIEW,4,33,1.1
+SKU-0695,peripherals,320,310,10,REVIEW,2,29,2.8
+SKU-0731,displays,803,817,-14,REVIEW,5,47,3.4
+SKU-0884,sensors,535,547,-12,REVIEW,2,19,1.5

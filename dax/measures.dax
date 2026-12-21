@@ -1,34 +1,34 @@
 // Synthetic portfolio examples only. Matching and timestamp rules require review.
 
-[ERP Issue Qty] =
-SUM ( FactERP[IssueQty] )
+[ERP Balance Qty] =
+SUM ( FactERP[BalanceQty] )
 
-[Fleet Consumption Qty] =
-SUM ( FactFleet[ConsumptionQty] )
+[WMS Balance Qty] =
+SUM ( FactWMS[BalanceQty] )
 
-[Quantity Delta] =
-[ERP Issue Qty] - [Fleet Consumption Qty]
+[Balance Delta] =
+[ERP Balance Qty] - [WMS Balance Qty]
 
-[Absolute Quantity Delta] =
-ABS ( [Quantity Delta] )
+[Absolute Balance Delta] =
+ABS ( [Balance Delta] )
 
 [Unmatched Record Count] =
 CALCULATE (
     COUNTROWS ( FactReconciliation ),
-    FactReconciliation[MatchStatus] IN { "ERP_ONLY", "FLEET_ONLY", "REVIEW" }
+    FactReconciliation[MatchStatus] IN { "ERP_ONLY", "WMS_ONLY", "REVIEW" }
 )
 
 // Example duration uses timestamps, then returns a duration in days.
 // Confirm handling for reopened pairs, paused cases, and time zones.
-[Average Link Review SLA Days] =
+[Average Audit SLA Days] =
 AVERAGEX (
     FILTER (
-        FactLinkEvent,
-        NOT ISBLANK ( FactLinkEvent[OpenedAt] )
-            && NOT ISBLANK ( FactLinkEvent[ResolvedAt] )
+        FactInventoryAuditEvent,
+        NOT ISBLANK ( FactInventoryAuditEvent[OpenedAt] )
+            && NOT ISBLANK ( FactInventoryAuditEvent[ResolvedAt] )
     ),
     DIVIDE (
-        DATEDIFF ( FactLinkEvent[OpenedAt], FactLinkEvent[ResolvedAt], MINUTE ),
+        DATEDIFF ( FactInventoryAuditEvent[OpenedAt], FactInventoryAuditEvent[ResolvedAt], MINUTE ),
         1440
     )
 )

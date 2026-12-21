@@ -1,9 +1,9 @@
 // Synthetic example. Inputs are named tables supplied locally for the demo.
 let
-    ERPSource = SyntheticERPIssues,
-    FleetSource = SyntheticFleetConsumption,
+    ERPSource = SyntheticERPBalances,
+    WmsSource = SyntheticWmsBalances,
     Mapping = SyntheticCategoryMap,
-    Required = {"SyntheticRecordKey", "SyntheticItemKey", "IssueQty"},
+    Required = {"SyntheticRecordKey", "SyntheticSkuKey", "BalanceQty"},
     Missing = List.Difference(Required, Table.ColumnNames(ERPSource)),
     CheckedERP = if List.Count(Missing) > 0 then error "ERP sample schema is incomplete." else ERPSource,
     CleanDescription = Table.TransformColumns(CheckedERP, {
@@ -13,6 +13,6 @@ let
         {"NormalizedDescription"}, "CategoryLookup", JoinKind.LeftOuter),
     Expanded = Table.ExpandTableColumn(Mapped, "CategoryLookup", {"CategoryKey"}, {"CategoryKey"}),
     MarkUnmapped = Table.ReplaceValue(Expanded, null, "REVIEW", Replacer.ReplaceValue, {"CategoryKey"}),
-    Typed = Table.TransformColumnTypes(MarkUnmapped, {{"IssueQty", Int64.Type}}, "en-US")
+    Typed = Table.TransformColumnTypes(MarkUnmapped, {{"BalanceQty", Int64.Type}}, "en-US")
 in
     Typed
